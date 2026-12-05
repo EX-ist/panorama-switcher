@@ -40,7 +40,7 @@ public class TitleScreenMixin {
 
 		Button button = Button.builder(
 						Component.literal("\u21C6"),
-						pressed -> Minecraft.getInstance().gui.setScreen(PanoramaSelectScreen.create(screen)))
+						pressed -> Minecraft.getInstance().setScreen(PanoramaSelectScreen.create(screen)))
 				.size(20, 20)
 				.tooltip(Tooltip.create(Component.translatable("panorama-switcher.button.tooltip")))
 				.build();

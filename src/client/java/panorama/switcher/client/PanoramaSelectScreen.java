@@ -166,7 +166,7 @@ public class PanoramaSelectScreen extends YACLScreen {
 
 		double savedScroll = screen instanceof PanoramaSelectScreen picker ? picker.currentScroll() : 0.0;
 		PanoramaCategory category = preset.category();
-		Minecraft.getInstance().execute(() -> Minecraft.getInstance().gui.setScreen(create(parent, category, savedScroll)));
+		Minecraft.getInstance().execute(() -> Minecraft.getInstance().setScreen(create(parent, category, savedScroll)));
 	}
 
 	private static ButtonOption uploadOption(Screen parent) {
@@ -228,7 +228,7 @@ public class PanoramaSelectScreen extends YACLScreen {
 				return;
 			}
 
-			Minecraft.getInstance().gui.setScreen(create(parent, PanoramaCategory.CUSTOM));
+			Minecraft.getInstance().setScreen(create(parent, PanoramaCategory.CUSTOM));
 			return;
 		}
 
