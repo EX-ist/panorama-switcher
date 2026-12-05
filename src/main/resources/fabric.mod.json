@@ -1,0 +1,41 @@
+{
+	"schemaVersion": 1,
+	"id": "panorama-switcher",
+	"version": "${version}",
+	"name": "Panorama switcher",
+	"description": "Adds a small button next to Options on the title screen and lets you switch between panoramas from different Minecraft versions.",
+	"authors": [
+		"EX_es"
+	],
+	"contact": {},
+	"license": "MIT",
+	"icon": "assets/panorama-switcher/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"panorama.switcher.PanoramaSwitcher"
+		],
+		"client": [
+			"panorama.switcher.client.PanoramaSwitcherClient"
+		],
+		"modmenu": [
+			"panorama.switcher.client.PanoramaModMenu"
+		]
+	},
+	"mixins": [
+		{
+			"config": "panorama-switcher.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*",
+		"yet_another_config_lib_v3": ">=3.9.7"
+	},
+	"recommends": {
+		"modmenu": ">=21.0.2"
+	}
+}

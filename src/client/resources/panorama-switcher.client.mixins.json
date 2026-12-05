@@ -1,0 +1,16 @@
+{
+	"required": true,
+	"package": "panorama.switcher.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"CubeMapTextureMixin",
+		"ScreenAccess",
+		"TitleScreenMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}
