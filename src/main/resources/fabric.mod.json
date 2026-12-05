@@ -3,7 +3,7 @@
 	"id": "panorama-switcher",
 	"version": "${version}",
 	"name": "Panorama switcher",
-	"description": "Adds a small button next to Options on the title screen and lets you switch between panoramas from different Minecraft versions.",
+	"description": "Adds a small button to the right of Accessibility on the title screen and lets you switch between panoramas from different Minecraft versions.",
 	"authors": [
 		"EX_es"
 	],

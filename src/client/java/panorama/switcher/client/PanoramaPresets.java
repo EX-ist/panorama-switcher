@@ -7,14 +7,14 @@ import net.minecraft.resources.Identifier;
 import panorama.switcher.PanoramaSwitcher;
 
 public final class PanoramaPresets {
-	/** The version the mod is built for; its panorama is the one the vanilla title screen ships. */
-	public static final String DEFAULT_ID = "v26_3";
+	/** The version the mod is built for: this branch targets 1.21.11. */
+	public static final String DEFAULT_ID = "v1_21_11";
 
 	/** The texture slot the vanilla title screen renders. */
 	public static final Identifier VANILLA_TEXTURE = Identifier.withDefaultNamespace("textures/gui/title/background/panorama");
 
-	/** Current-release panorama: renders the vanilla title-screen texture, so no placeholder assets are needed. */
-	public static final PanoramaPreset CURRENT = PanoramaPreset.builtin(DEFAULT_ID, VANILLA_TEXTURE, PanoramaCategory.VANILLA);
+	/** Current-release panorama: the 1.21.11 faces that ship with this branch. */
+	public static final PanoramaPreset CURRENT = create(DEFAULT_ID);
 
 	/** Id written by older versions of this mod; treated as the current release. */
 	private static final String LEGACY_ID = "vanilla";
@@ -22,9 +22,6 @@ public final class PanoramaPresets {
 	/** Newest first. The current release is the default selection. */
 	public static final List<PanoramaPreset> ALL = List.of(
 			CURRENT,
-			create("v26_2"),
-			create("v26_1"),
-			create("v1_21_11"),
 			create("v1_21_9"),
 			create("v1_21_6"),
 			create("v1_21_5"),

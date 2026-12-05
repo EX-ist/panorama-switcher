@@ -1,15 +1,15 @@
 # Panorama Switcher
 
-在标题界面「选项」按钮左侧加一个小按钮，点开后用 [YetAnotherConfigLib (YACL)](https://modrinth.com/mod/yacl) 界面从历代 Minecraft 版本的全景图中选择标题界面背景，也可以使用自己打包的 .zip 全景图。鼠标悬停在某个选项上会显示该全景图第 2 面（`_1` 文件）的缩略图。选择会立即生效并保存，默认使用当前版本（26.3）的全景图。
+在标题界面「辅助功能」按钮右侧加一个小按钮，点开后用 [YetAnotherConfigLib (YACL)](https://modrinth.com/mod/yacl) 界面从历代 Minecraft 版本的全景图中选择标题界面背景，也可以使用自己打包的 .zip 全景图。鼠标悬停在某个选项上会显示该全景图第 2 面（`_1` 文件）的缩略图。选择会立即生效并保存，默认使用当前版本（1.21.11）的全景图。
 
 > 本版本只完成构建验证；按项目约定，运行时测试由用户自行进行。
 
 ## 功能
 
-- 标题界面「选项」按钮左侧的 20×20 小按钮，按钮文字为「⇆」，带 Tooltip。
+- 标题界面「辅助功能」按钮右侧的 20×20 小按钮，按钮文字为「⇆」，带 Tooltip。
 - 用 YACL 重写的选择界面：三个分类页签（原版 / 特殊 / 自定义），每个预设是一行带按钮的选项；当前项禁用并显示「已选」，点击其他项立即切换。
-- 悬停任一预设行时，YACL 的描述面板会显示缩略图：内置预设从对应全景图的 `<id>_1.png` 在运行时生成 256×256 缓存，当前版本读取原版 `panorama_1.png`，自定义 zip 从压缩包中提取排序后的第 2 张图并缓存。
-- 原版分类 18 个预设：26.3、26.2、26.1、1.21.11、1.21.9、1.21.6、1.21.5、1.21.4、1.21、1.20、1.19、1.18、1.17、1.16、1.15、1.14、1.13、1.8，默认选 26.3。
+- 悬停任一预设行时，YACL 的描述面板会显示缩略图：内置预设从对应全景图的 `<id>_1.png` 在运行时生成 256×256 缓存，当前版本读取自己的 `v1_21_11_1.png`，自定义 zip 从压缩包中提取排序后的第 2 张图并缓存。
+- 原版分类 15 个预设：1.21.11、1.21.9、1.21.6、1.21.5、1.21.4、1.21、1.20、1.19、1.18、1.17、1.16、1.15、1.14、1.13、1.8，默认选 1.21.11。
 - 特殊分类 10 个预设：24w14potato、25w14craftmine、26w14a、Minecraft Dungeons II、BE 万圣节 2022、BE Preview、BE 万圣节 2021、BE 1.8.0、BE 圣诞节 2017、BE 1.2.0。
 - 自定义分类读取游戏目录（版本文件夹，与 `mods`、`config` 同级）下的 `panorama` 文件夹；每个 `.zip` 是一个自定义全景图，显示名为压缩包名去掉 `.zip`。
 - 自定义分类顶部有「上传压缩包」按钮，可通过系统文件选择器导入 zip；导入成功后自动选中并回到自定义页签。
@@ -20,17 +20,17 @@
 
 | 模组 | 是否必需 | 版本 |
 | --- | --- | --- |
-| Fabric API | 必需 | 0.167.0+26.3 或更高 |
-| YetAnotherConfigLib (YACL) | **必需** | 3.9.7+26.3-fabric 或更高 |
-| Mod Menu | 可选 | 21.0.2 或更高 |
+| Fabric API | 必需 | 0.139.4+1.21.11 或更高 |
+| YetAnotherConfigLib (YACL) | **必需** | 3.8.1+1.21.11-fabric 或更高 |
+| Mod Menu | 可选 | 17.0.1 或更高 |
 
 不装 YACL 时游戏会在加载阶段提示缺少依赖；不装 Mod Menu 时，标题界面的「⇆」按钮仍可正常打开选择界面，只是模组列表里没有配置按钮。
 
 ## 环境
 
-- Minecraft 26.3
+- Minecraft 1.21.11
 - Fabric Loader 0.20.1+
-- Java 25
+- Java 21
 
 ## 构建
 
@@ -38,11 +38,11 @@
 .\gradlew.bat build
 ```
 
-产物位于 `build/libs/panorama-switcher-1.1.5.jar`。版本号固定为 1.1.5。
+产物位于 `build/libs/panorama-switcher-1.1.5+1.21.11.jar`。版本号为 1.1.5+1.21.11。
 
 ## 打开方式
 
-1. 标题界面「选项」左侧的「⇆」按钮。
+1. 标题界面「辅助功能」右侧的「⇆」按钮。
 2. 安装 Mod Menu 后，在模组列表中找到 Panorama switcher，点击配置按钮。
 3. 选择界面默认停留在当前选中预设所在的分类。
 
@@ -63,7 +63,7 @@
 ## 悬停缩略图
 
 - 内置预设：从 `textures/panorama/<id>_1.png`（即该全景图第 2 面）在运行时生成 256×256 缩略图，缓存到 `config/panorama-switcher/thumbnails/builtin_<id>_1.png`。不再单独打包 `textures/thumbnails`。
-- 当前版本 26.3：读取原版 `minecraft:textures/gui/title/background/panorama_1.png`，不复制 Mojang 资产。
+- 当前版本 1.21.11：读取 `textures/panorama/v1_21_11_1.png`。
 - 自定义 zip：`PanoramaThumbnails.customPath` 从 zip 中按排序取第 2 张图，缓存到 `config/panorama-switcher/thumbnails/<压缩包名>_<hash>.png`；zip 更新（修改时间变新）后重新提取。
 - 缩略图只在 YACL 描述面板中按需加载；内置图首次悬停时解码并缓存，之后直接复用。替换 `textures/panorama/*_1.png` 后，删除 `config/panorama-switcher/thumbnails` 再进游戏即可刷新。
 
@@ -79,7 +79,7 @@ src/main/resources/assets/panorama-switcher/textures/panorama/<预设 id>_0.png 
 
 一套六张必须是同尺寸正方形，否则原版 `CubeMapTexture` 会拒绝加载；模组在切换前会读取 PNG 头校验，校验不通过时不会切换、不会写配置。
 
-`v26_3`（当前版本）直接使用原版标题界面的全景图纹理槽，项目里没有它的 png 文件；其余 17 个版本各有一套图片。
+`v1_21_11`（当前版本）使用自己的六张图片；其余 14 个原版版本也各有一套图片。26.x 的图片保留在本分支资源中，但没有列入预设。
 
 > 内置图片来自 Minecraft Wiki 的标题界面全景图（`JE_<版本>_panorama_<n>.png`），由项目作者下载后按预设 id 重命名；1.16 与特殊分类的图片同样由作者提供。已知缺口：wiki 上没有 `JE_1.21`，1.21 预设使用 `BE_1.21.0_Panorama_*`（基岩版）；`JE_1.18_panorama_5.png`（底面）缺失，该面暂用生成的黄昏草地占位图顶替（1024×1024，与其余五面同尺寸）。特殊分类的源文件名形如 `BE_Halloween_2022_panorama_<n>.png`，Minecraft Dungeons II 对应 `Panorama_alternate_<n>.png`。注意下载到的图必须是真正的 PNG；`BE_Halloween_2022` 的原始文件是扩展名为 .png 的 JPEG，已重新编码。自行替换时请先确认文件头是 `89 50 4E 47`。
 
@@ -90,7 +90,7 @@ src/main/resources/assets/panorama-switcher/textures/panorama/<预设 id>_0.png 
 
 ## 添加新预设
 
-1. 在 `PanoramaPresets.ALL` 中加一行：原版用 `create("v1_xx")`，特殊用 `special("xx")`；当前版本请复用 `CURRENT`（指向 `VANILLA_TEXTURE`）。
+1. 在 `PanoramaPresets.ALL` 中加一行：原版用 `create("v1_xx")`，特殊用 `special("xx")`；当前版本请复用 `CURRENT`（当前指向 `v1_21_11` 的纹理）。
 2. 放入对应的 6 张 `<id>_*.png` 到 `textures/panorama/`；悬停缩略图会自动取其中的 `<id>_1.png`，不需要额外生成。
 3. 在 `en_us.json` / `zh_cn.json` 添加 `panorama-switcher.preset.<id>`。
 4. 如果新增自定义分类之外的新页签，还需要在 `PanoramaCategory` 和 `PanoramaSelectScreen.buildCategory` 中同步。
@@ -113,10 +113,10 @@ src/main/resources/assets/panorama-switcher/textures/panorama/<预设 id>_0.png 
 
 ## 实现要点
 
-- `TitleScreenMixin` 在 `TitleScreen.init` 末尾找宽 98 的「选项」按钮，在左侧 24px 处加入「⇆」按钮。
+- `TitleScreenMixin` 在 `TitleScreen.init` 末尾找「辅助功能」图标按钮，在它右侧 4px 处加入「⇆」按钮；找不到时退回「选项」按钮左侧。
 - `PanoramaSelectScreen` 继承 YACL 的 `YACLScreen`：`create(parent)` 用 `YetAnotherConfigLib.createBuilder()` 构建三个 `ConfigCategory`，每个预设一个 `ButtonOption`；悬停描述由 `OptionDescription.image(...)` 提供。
 - 选择后调用 `PanoramaManager.select`，保存配置并用 `TextureManager.registerAndLoad` 替换原版全景图纹理槽；`CubeMap` 每帧按槽位取纹理，因此立即生效。
-- `CubeMapTextureMixin` 在纹理（重新）加载时返回所选预设的六张图，因此资源重载、切换语言、修改视频设置后选择依然生效；选中当前版本时跳过替换，避免自我递归。
+- `CubeMapTextureMixin` 在纹理（重新）加载时返回所选预设的六张图，因此资源重载、切换语言、修改视频设置后选择依然生效；若预设纹理恰好就是原版槽位则跳过替换，避免自我递归。
 - 自定义全景图由 `ZipCubeMapTexture` 实现：重写 `loadContents`，按排序读六张图并用 `NativeImage.copyRect` 纵向拼成 6 倍高立方体贴图，再注册到原版槽位。
 - `PanoramaModMenu` 实现 Mod Menu 的 `ModMenuApi`，`getModConfigScreenFactory()` 返回 `PanoramaSelectScreen::create`；`fabric.mod.json` 的 `modmenu` entrypoint 指向它。
-- 依赖声明：`fabric.mod.json` 的 `depends` 包含 `yet_another_config_lib_v3 >=3.9.7`，`recommends` 包含 `modmenu >=21.0.2`。
+- 依赖声明：`fabric.mod.json` 的 `depends` 包含 `yet_another_config_lib_v3 >=3.8.1`，`recommends` 包含 `modmenu >=17.0.1`。
